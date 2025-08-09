@@ -1,0 +1,127 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+    <title>django calculator app</title>
+  </head>
+  <body style="background-color: rgb(137, 123, 150) ">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light navbar fixed-top">
+        <a class="navbar-brand" href="#">Django Calculator App</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto ">
+            
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a href="#instructions" class="nav-link">instructions</a>
+            </li>
+                       
+          </ul>
+          
+        </div>
+      </nav>
+      <div class="container-fluid" style="margin-bottom: 20rem;">
+        {% if error %}
+
+        <div class="row" style="margin-top: 5rem;">
+          <div class="col-md-6" style="margin: 0 auto;">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+              <strong>Sorry</strong> There is a error
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            </div>
+            </div>
+            {% else %}
+            <div class="row" style="margin-top: 5rem;">
+            <div class="col-md-6" style="margin: 0 auto;">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              <strong>{{ans}}</strong>
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+
+            {% endif %}
+        <div class="row">
+            <div class="col-md-6" style="margin: 1rem auto 0 auto;">
+                <img src="{% static 'main.png' %}" alt="" class="img-fluid">
+                <div class="card">
+                    <div class="card-body">
+                        <form method="GET" action="{% url 'submitquery' %}">
+                            <div class="form-group">
+                                <input type="search" name="query" id = "query" class="form-control">
+                            </div>
+                            <div class="row form-group">
+                                <div class="col-md-6">
+                                    <input type="submit" class="btn btn-success" style = " display: block;">
+
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="reset" class="btn btn-danger" style = " display: block;">
+                                </div>
+                            </div>
+                            
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6" style="margin: 0 auto;">
+            <p class="display-4" name = "about" id="about">about</p>
+        <hr>
+        <p class="lead">our calculator can perfom mathematical operations</p>
+    </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6" style="margin: 0 auto;">
+          <p class="display-4" name = "instructions" id="instructions">Instruction</p>
+      <hr>
+      <p class="lead">
+        <ul class="list-group">
+          <li class="list-group-item">+ Addition</li>
+          <li class="list-group-item">- Subtraction</li>
+          <li class="list-group-item">* Multiplication</li>
+          <li class="list-group-item">/ Division</li>
+          <li class="list-group-item">// Floor Division</li>
+          <li class="list-group-item">( ) Brackets</li>
+
+        </ul>
+      </p>
+  </div>
+      </div>
+      </div>
+      <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6">
+                <footer class="fixed-bottom navbar-light" style="background-color: brown; color: white;text-align: center;">
+                    <p style="margin-top: 1rem auto 0 auto;">Thnks for using our app </p>
+                </footer>
+            </div>
+        </div>
+      </div>
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+  </body>
+</html>
